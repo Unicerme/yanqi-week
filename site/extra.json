@@ -1,14 +1,29 @@
 {
-  "checked": "2026-12-21 01:34",
+  "checked": "2026-12-21 02:28",
   "sources": {
     "国科大天文学院": "已检查近期推送，1 篇待核对",
     "国科大滑雪协会": "已检查近期推送，1 篇待核对",
-    "国科大体育部": "待接入：缺少文章链接",
-    "国科大教务部": "待接入：缺少文章链接",
-    "果壳帮果壳": "待接入：缺少文章链接",
-    "国科大吃喝玩乐学": "待接入：缺少文章链接"
+    "国科大体育部": "已检查近期推送，2 篇待核对",
+    "国科大教务部": "已核对所给原文，目录检查中断",
+    "果壳帮果壳": "已核对所给原文，目录待核实",
+    "国科大吃喝玩乐学": "已核对所给原文，目录待核实",
+    "果壳er流浪计划": "已核对所给原文，目录待核实",
+    "果壳大联盟UCAS": "已核对所给原文，目录待核实"
   },
   "events": [
+    {
+      "audience": "国科大学生",
+      "booking": "通过果壳门户的“果壳体育服务”选择冰场时段预约，每时段限20人，约满即止；上冰前须自行购买意外伤害保险。",
+      "deadline": "未注明",
+      "end": "",
+      "place": "雁栖湖西区 · 网球场北侧",
+      "start": "2026-12-21",
+      "timeNote": "分时段开放，以果壳门户可预约场次为准。",
+      "title": "果壳冰乐园试运营",
+      "source": "国科大体育部",
+      "url": "https://mp.weixin.qq.com/s/VYDitax1yxP7aNXpnazbEQ",
+      "wechat": "https://mp.weixin.qq.com/s/VYDitax1yxP7aNXpnazbEQ"
+    },
     {
       "title": "星轨归至·共聚冬至｜天文学院包饺子",
       "start": "2026-12-21 13:30",
@@ -44,6 +59,72 @@
       "source": "国科大滑雪协会",
       "url": "https://mp.weixin.qq.com/s/wpAVSnMbOWblcu3nrYhEfw",
       "wechat": "https://mp.weixin.qq.com/s/wpAVSnMbOWblcu3nrYhEfw"
+    },
+    {
+      "audience": "国科大学生有报名优惠",
+      "booking": "扫码进群咨询报名；周末报名价880元/人",
+      "deadline": "未注明",
+      "end": "2026-12-27",
+      "place": "校外：北京芍药居地铁站E口集合，前往内蒙古乌兰布统",
+      "start": "2026-12-25 07:30",
+      "timeNote": "集合时间以出发前一天通知为准；末日预计19:30抵达芍药居解散。",
+      "title": "乌兰布统塞北雪乡之旅（第三期）",
+      "source": "果壳大联盟UCAS",
+      "url": "https://mp.weixin.qq.com/s/lJNo8zbKOxxY1WE6fgqEWQ",
+      "wechat": "https://mp.weixin.qq.com/s/lJNo8zbKOxxY1WE6fgqEWQ"
+    },
+    {
+      "audience": "具有中国科学院大学学籍的在校生，玉泉路、中关村、奥运村校区学生也可报名；教职工、博士后、联合培养生不可参加",
+      "booking": "每队6人（含队长1人），性别不限。先扫码提交组队信息并选定队长，再由全体队员在果壳门户完成报名。活动当天须携带校园卡。",
+      "deadline": "2026-12-21 12:00",
+      "end": "2026-12-27 17:00",
+      "place": "怀北国际滑雪场1号雪道（大巴从雁栖湖校区统一出发）",
+      "start": "2026-12-27 09:00",
+      "timeNote": "由 12 月 26 日改至 27 日，原海报末轮颁奖至 17:10。",
+      "title": "2026年国科大冰雪挑战赛",
+      "source": "国科大体育部",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489665&idx=1&sn=2bba237aaeb26c6f56909fc321a63362&chksm=c03c6c25457446a4721bd7cb350c2786480026548041c0d06f76673f013ff61913edf6abef33",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489665&idx=1&sn=2bba237aaeb26c6f56909fc321a63362&chksm=c03c6c25457446a4721bd7cb350c2786480026548041c0d06f76673f013ff61913edf6abef33",
+      "notice": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489673&idx=1&sn=46c8ff383738f19a1e8d0977a1fe9cfa&chksm=c04e452f7dd8e2dd0f2373cf2d55b400dcdb42a65ed7c7a8c91864382bd1f61bd7bcf74d8888"
+    },
+    {
+      "audience": "",
+      "booking": "扫码添加微信咨询报名；1180元/人，25人成行，45人满员，额满即止。",
+      "deadline": "未注明",
+      "end": "2027-01-03",
+      "place": "内蒙古乌兰布统景区；集合点：国科大雁栖湖校区、魏公村地铁站、良乡大学城",
+      "start": "2026-12-31",
+      "timeNote": "中午出发，出发时间可协调调整；1月3日返京，具体时间未注明。",
+      "title": "元旦乌兰布统四天三晚之旅",
+      "source": "果壳er流浪计划",
+      "url": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg",
+      "wechat": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg"
+    },
+    {
+      "audience": "国科大学生有报名优惠",
+      "booking": "扫码进群咨询报名；元旦报名价1380元/人",
+      "deadline": "未注明",
+      "end": "2027-01-03",
+      "place": "校外：北京芍药居地铁站E口集合，前往内蒙古乌兰布统",
+      "start": "2027-01-01 07:30",
+      "timeNote": "集合时间以出发前一天通知为准；末日预计19:30抵达芍药居解散。",
+      "title": "乌兰布统塞北雪乡之旅（元旦期）",
+      "source": "果壳大联盟UCAS",
+      "url": "https://mp.weixin.qq.com/s/lJNo8zbKOxxY1WE6fgqEWQ",
+      "wechat": "https://mp.weixin.qq.com/s/lJNo8zbKOxxY1WE6fgqEWQ"
+    },
+    {
+      "audience": "",
+      "booking": "原文小程序报名。12 月 25 日 23:00 前享早鸟价，未注明最终报名截止。",
+      "deadline": "未注明",
+      "end": "2027-01-03 19:00",
+      "place": "雁栖湖东区正门上车 · 内蒙古多伦湖",
+      "start": "2027-01-01 08:30",
+      "timeNote": "08:30为雁栖湖上车集合时间；芍药居或附近地铁站07:30集合出发。集合安排以出发前一天通知为准，1月3日预计19:00抵达北京。",
+      "title": "多伦湖冬捕与雪原越野三日游",
+      "source": "果壳帮果壳",
+      "url": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ",
+      "wechat": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ"
     }
   ]
 }

@@ -29,6 +29,7 @@ function show(items){
   const line=(k,v)=>v?`<dt>${k}</dt><dd>${escape(v)}</dd>`:'';
   html=`<h2>${escape(e.title)}</h2><dl>${line('时间',time(e))}${line('地点',e.place)}<dt>报名截止</dt><dd><span class="tag ${tone(e)}">${escape(e.deadline||'未注明')}${tone(e)==='past'?' 已截止':''}</span></dd>${line('对象',e.audience)}${line('报名',e.booking)}${line('来源',e.source)}</dl>`;
   if(/^https:\/\//.test(u))html+=`<a href="${escape(u)}" target="_blank" rel="noopener noreferrer">${u.startsWith('https://mp.weixin.qq.com/')?'微信原文':'查看原文'} ↗</a>`;
+  if(/^https:\/\/mp\.weixin\.qq\.com\/s[/?]/.test(e.notice))html+=`<a href="${escape(e.notice)}" target="_blank" rel="noopener noreferrer">改期通知 ↗</a>`;
  }
  $('body').innerHTML=html;
  if(!$('sheet').open)$('sheet').showModal();
@@ -49,10 +50,18 @@ function render(){
   grid.append(n);
  }
  const rows=events.filter(e=>date(e)<=days[6]&&last(e)>=mon),bars=rows.filter(e=>date(e)!==last(e)||e.start.length<16),lanes=[];
+ const ranges=new Map();
  for(const e of bars){
   let col=Math.max(0,days.indexOf(date(e))),end=last(e)>days[6]?6:days.indexOf(last(e));
+  const key=col+':'+end;
+  if(!ranges.has(key))ranges.set(key,{col,end,items:[]});
+  ranges.get(key).items.push(e);
+ }
+ for(const {col,end,items} of ranges.values()){
+  const e=items.filter(v=>exact(v)&&v.deadline>stamp()).sort((a,b)=>a.deadline.localeCompare(b.deadline))[0]||items[0];
   let lane=lanes.findIndex(i=>i<col);if(lane<0)lane=lanes.length;lanes[lane]=end;
-  tile(col+2,lane+2,end-col+1,1,'block strip '+tone(e),`<b>${escape(short(e))}</b>${exact(e)?`<span>${e.deadline.slice(5)} 截止</span>`:''}`,[e]);
+  const label=items.length>1?'📁 '+items.length+' 场':short(e);
+  tile(col+2,lane+2,end-col+1,1,'block strip '+tone(e),`<b>${escape(label)}</b>${exact(e)?`<span>${e.deadline.slice(5)} 截止</span>`:''}`,items);
  }
  const base=lanes.length+2;
  grid.style.gridTemplateRows=`auto ${lanes.length?'repeat('+lanes.length+',40px)':''} repeat(13,var(--row))`;
