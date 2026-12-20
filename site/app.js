@@ -1,30 +1,95 @@
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let now=new Date(Date.now()+28800000).toISOString().slice(0,16).replace('T',' '),today=now.slice(0,10),add=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10),md=d=>d.slice(5,10).replace('-','/');
-let active=today,dead=false,events=[];
-function pick(d){active=d;render()}
-function move(n){pick(add(active,n))}
-function mode(v){dead=v;render()}
-const kind=e=>/雁栖湖/.test(e.place)?'':/线上|直播/.test(e.place)?'online':'other';
-const dated=e=>/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(e.deadline);
-function slug(e){return encodeURIComponent(e.start+'|'+e.title)}
-function tone(e){if(!dated(e))return e.deadline==='无需预约'?'green':'unknown';let h=(Date.parse(e.deadline.replace(' ','T')+'+08:00')-Date.now())/3600000;return h<=0?'past':h<=12?'red':h<=24?'orange':h<=48?'yellow':'green'}
-function when(e){return md(e.start)+' '+(e.start.slice(11)||e.timeNote||'时间待定')+(e.end?' – '+(e.end.slice(0,10)!==e.start.slice(0,10)?md(e.end)+' ':'')+e.end.slice(11):'')}
-function card(e){let d=e.deadline||'未注明',soon=dated(e)&&d<=add(today,2)+now.slice(10);return `<article data-event="${esc(slug(e))}" class="card ${tone(e)}"><time>${esc(when(e))}</time><b>${esc(e.title)}</b>${esc(e.place)}<em class="${soon?'hot':''}">预约截止 · ${esc(d)} ${dated(e)&&d<=now?'已截止':soon?'即将截止':''}</em>${esc(e.audience)} ${esc(e.booking)}${/^https:\/\//.test(e.url)?`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.source)} ↗</a>`:''}</article>`}
-function groups(items){let out=[];for(let e of items){let g=out.at(-1);if(e.start.length===16&&e.end&&g&&g.items[0].start.length===16&&e.start<g.end){g.items.push(e);if(e.end>g.end)g.end=e.end}else out.push({items:[e],end:e.end})}return out}
-function group(g){let a=g.items,d=a.filter(e=>dated(e)&&e.deadline>now).map(e=>e.deadline).sort()[0];return a.length===1?card(a[0]):`<details open class="folder"><summary>📁 ${a.length} 场冲突 · ${a[0].start.slice(11)}–${g.end.slice(11)}${d?'<br>最早截止 '+d.slice(5):''}</summary>${a.map(card).join('')}</details>`}
-function render(){let mon=add(active,-((new Date(active).getUTCDay()+6)%7)),days=Array.from({length:7},(_,i)=>add(mon,i)),f=$('campus').selectedIndex,all=events.filter(e=>!f||[[],[''],['','online'],['online']][f].includes(kind(e))),list=all.filter(e=>e.start.slice(0,10)<=days[6]&&(e.end||e.start).slice(0,10)>=days[0]),at=d=>list.filter(e=>e.start.slice(0,10)<=d&&(e.end||e.start).slice(0,10)>=d);
-$('range').textContent=md(mon)+' – '+md(days[6]);$('week').className=dead?'':'on';$('due').className=dead?'on':'';
-$('days').innerHTML=dead?'':days.map((d,i)=>`<button class="${active===d?'on':''}" onclick="pick('${d}')">${d===today?'今天':'周'+'一二三四五六日'[i]}<b>${d.slice(8)}</b>${at(d).length?'<i></i>':''}</button>`).join('');
-$('note').textContent=dead?'按预约截止时间排序，含之后举办的活动。':`本周 ${list.length} 场 · 雁栖湖 ${list.filter(e=>!kind(e)).length} 场 · 截止倒计时：🟢 超过48小时或免约 🟡 48小时内 🟠 24小时内 🔴 12小时内 · 蓝色未注明，灰色已截止`;
-if(dead){let dates=all.filter(dated).sort((a,b)=>a.deadline.localeCompare(b.deadline));$('board').innerHTML='<div id="list">'+(dates.map(card).join('')||'暂无明确的预约截止时间')+'<details><summary>未注明或其他预约方式</summary>'+all.filter(e=>!dated(e)).map(card).join('')+'</details></div>';return}
-$('board').innerHTML='<div class="grid">'+days.map(d=>{let gs=groups(at(d));return `<section class="col ${d===active?'selected':''}">${gs.length?[0,12,18].map((h,i)=>`<div class="period">${['上午','下午','晚上'][i]}${gs.filter(g=>{let t=g.items[0].start.startsWith(d)?(g.items[0].start.length===16?+g.items[0].start.slice(11,13):19):0;return t>=h&&t<[12,18,24][i]}).map(group).join('')}</div>`).join(''):'<div class="period">暂无活动</div>'}</section>`}).join('')+'</div>'}
+const $=id=>document.getElementById(id);
+const periods='08:30 09:20 10:25 11:15 13:30 14:20 15:25 16:15 17:05 18:30 19:20 20:15 21:05'.split(' ');
+const stamp=()=>new Date(Date.now()+28800000).toISOString().slice(0,16).replace('T',' ');
+const add=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
+const monday=d=>add(d,-((new Date(d).getUTCDay()+6)%7));
+const slug=e=>encodeURIComponent(e.start+'|'+e.title);
+const date=e=>e.start.slice(0,10),last=e=>(e.end||e.start).slice(0,10);
+const exact=e=>/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(e.deadline);
+const escape=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const time=e=>e.start+(e.timeNote?' '+e.timeNote:'')+(e.end?' – '+(last(e)===date(e)?e.end.slice(11):e.end):'');
+let today=stamp().slice(0,10),mon=monday(today),events=[],info='',opened;
+function tone(e){
+ if(e.deadline==='无需预约')return 'green';
+ if(!exact(e))return /线上/.test(e.place)?'iris':/雁栖湖/.test(e.place)?'sea':'sky';
+ const h=(Date.parse(e.deadline.replace(' ','T')+'+08:00')-Date.now())/3600000;
+ return h<=0?'past':h<=12?'red':h<=24?'orange':h<=48?'yellow':'green';
+}
+function short(e){
+ const title=e.title.replace(/^第.+?期\s*·\s*/,'').split(' · ')[0].replace(/系列讲座$/,'').replace(/[“”"]/g,'');
+ if(title.includes('ANSO-BIDI'))return 'ANSO-BIDI '+title.split(' ')[1];
+ return title.replace('天文学术报告会','天文报告').replace(/讲座 青年学者论坛/,'讲座').slice(0,12);
+}
+function show(items){
+ opened=items;let html='';
+ if(!items)html=info;
+ else if(items.length>1)html='<h2>同一时段的活动</h2>'+items.map((e,i)=>`<button class="choice" data-choice="${i}">${escape(e.title)}<small>${escape(time(e))} · 截止 ${escape(e.deadline)}</small></button>`).join('');
+ else {
+  const e=items[0],u=e.wechat||e.url;
+  const line=(k,v)=>v?`<dt>${k}</dt><dd>${escape(v)}</dd>`:'';
+  html=`<h2>${escape(e.title)}</h2><dl>${line('时间',time(e))}${line('地点',e.place)}<dt>报名截止</dt><dd><span class="tag ${tone(e)}">${escape(e.deadline||'未注明')}${tone(e)==='past'?' 已截止':''}</span></dd>${line('对象',e.audience)}${line('报名',e.booking)}${line('来源',e.source)}</dl>`;
+  if(/^https:\/\//.test(u))html+=`<a href="${escape(u)}" target="_blank" rel="noopener noreferrer">${u.startsWith('https://mp.weixin.qq.com/')?'微信原文':'查看原文'} ↗</a>`;
+ }
+ $('body').innerHTML=html;
+ if(!$('sheet').open)$('sheet').showModal();
+}
+$('body').onclick=e=>{const b=e.target.closest('[data-choice]');if(b)show([opened[+b.dataset.choice]])};
+$('close').onclick=()=>$('sheet').close();
+$('sheet').onclick=e=>{const r=$('sheet').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('sheet').close()};
+$('sheet').onclose=()=>{opened=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+$('about').onclick=()=>show(null);
+function render(){
+ const days=Array.from({length:7},(_,i)=>add(mon,i));
+ $('range').textContent=mon.slice(5).replace('-','.')+' – '+days[6].slice(5).replace('-','.')+(mon===monday(today)?'  ·  本周':'');
+ const grid=$('grid');grid.replaceChildren();
+ function tile(col,row,w,h,cls,html,items){
+  const n=document.createElement(items?'button':'div');n.className=cls;n.innerHTML=html;
+  n.style.gridArea=`${row}/${col}/span ${h}/span ${w}`;
+  if(items){n.onclick=()=>show(items);n.title=items.map(e=>e.title+' · '+time(e)).join('\n');n.setAttribute('aria-label',n.title)}
+  grid.append(n);
+ }
+ const rows=events.filter(e=>date(e)<=days[6]&&last(e)>=mon),bars=rows.filter(e=>date(e)!==last(e)||e.start.length<16),lanes=[];
+ for(const e of bars){
+  let col=Math.max(0,days.indexOf(date(e))),end=last(e)>days[6]?6:days.indexOf(last(e));
+  let lane=lanes.findIndex(i=>i<col);if(lane<0)lane=lanes.length;lanes[lane]=end;
+  tile(col+2,lane+2,end-col+1,1,'block strip '+tone(e),`<b>${escape(short(e))}</b>${exact(e)?`<span>${e.deadline.slice(5)} 截止</span>`:''}`,[e]);
+ }
+ const base=lanes.length+2;
+ grid.style.gridTemplateRows=`auto ${lanes.length?'repeat('+lanes.length+',40px)':''} repeat(13,var(--row))`;
+ if(lanes.length)tile(1,2,1,lanes.length,'tick','<span>日程</span>');
+ periods.forEach((t,j)=>tile(1,j+base,1,1,'tick',`${j+1}<span>${t}</span>`));
+ days.forEach((d,i)=>{
+  const mark=d===today?' today':'';
+  tile(i+2,1,1,1,'day'+mark,`周${'一二三四五六日'[i]}<span>${d.slice(5)}</span>`);
+  periods.forEach((_,j)=>tile(i+2,j+base,1,1,'cell'+mark,''));
+  const groups=[];
+  for(const e of rows.filter(e=>date(e)===d&&!bars.includes(e))){
+   const start=e.start.slice(11),end=e.end?.slice(11);
+   const a=Math.max(0,periods.filter(t=>t<=start).length-1),b=end?Math.max(a+1,periods.filter(t=>t<end).length):a+1;
+   const g=groups.at(-1);
+   if(g&&a<g.b){g.b=Math.max(g.b,b);g.items.push(e)}else groups.push({a,b,items:[e]});
+  }
+  for(const {a,b,items} of groups){
+   const e=items.find(v=>exact(v)&&v.deadline>stamp())||items[0];
+   const label=items.length>1?'📁 '+items.length+' 场':short(e);
+   const where=/线上/.test(e.place)?'线上':e.place.match(/西区|东区|[A-Z]\d{3}/)?.[0];
+   tile(i+2,a+base,1,b-a,`block ${tone(e)} ${b-a===1?'short':''}`,`<b>${escape(label)}</b><span>${items[0].start.slice(11)}${where&&items.length===1?'<br>@'+where:''}</span>`,items);
+  }
+ });
+ $('status').textContent=rows.length?'':'这周暂无已核实的活动';
+}
+function navigate(n){mon=n?add(mon,n*7):monday(today);render()}
+$('prev').onclick=()=>navigate(-1);$('next').onclick=()=>navigate(1);$('home').onclick=()=>navigate(0);
+let touch;
+$('grid').ontouchstart=e=>touch=e.touches[0];
+$('grid').ontouchend=e=>{let p=e.changedTouches[0],dx=p.clientX-touch.clientX;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(p.clientY-touch.clientY))navigate(dx>0?-1:1)};
+function locate(){
+ const e=events.find(e=>slug(e)===location.hash.slice(1));if(e)mon=monday(date(e));render();
+ if(e)show([e]);else if(location.hash)$('status').textContent='该活动可能已结束或改期。';
+}
 Promise.all(['calendar','extra'].map(k=>fetch(k+'.json',{cache:'no-store'}).then(r=>r.json()))).then(([c,x])=>{
- events=[...new Map([...c.events,...x.events].map(e=>[e.title+e.start,e])).values()].filter(e=>(e.end||e.start.slice(0,10)+' 23:59')>now).sort((a,b)=>a.start.localeCompare(b.start));
- const target=events.find(e=>slug(e)===location.hash.slice(1));
- active=target?.start.slice(0,10)||(events.find(e=>!kind(e)&&e.start.slice(0,10)<=add(today,6))||events[0])?.start.slice(0,10)||today;
- $('stamp').textContent='校历核对 '+c.checked+' · 公众号 '+(x.checked||'待核对');
- $('sources').innerHTML='<details><summary>来源与覆盖范围</summary>国科大公开活动日历 · 其他校区请确认参与资格。未注明不代表免预约。'+['果壳帮果壳','国科大吃喝玩乐学','国科大体育部','国科大教务部','国科大天文学院','国科大滑雪协会'].map(k=>'<br>'+k+' · '+esc(x.sources[k]||'未核实')).join('')+'</details>';render();
- if(target){const el=[...document.querySelectorAll('[data-event]')].find(x=>x.dataset.event===slug(target));if(el){el.classList.add('selected-event');el.scrollIntoView({block:'center'})}}
- else if(location.hash)$('note').textContent='这场活动可能已结束或改期，请查看最新周表。';
- setInterval(()=>{let t=new Date(Date.now()+28800000).toISOString().slice(0,16).replace('T',' ');if(t.slice(0,10)!==today)return location.reload();now=t;document.querySelectorAll('[data-event]').forEach(el=>{let e=events.find(i=>slug(i)===el.dataset.event);if(e){el.classList.remove('past','red','orange','yellow','green','unknown');el.classList.add(tone(e));if(dated(e)&&e.deadline<=now)el.querySelector('em').textContent='预约截止 · '+e.deadline+' 已截止'}})},60000)
-}).catch(()=>{$('stamp').textContent='加载失败，请联网后刷新页面'});
+ events=[...new Map([...c.events,...x.events].map(e=>[slug(e),e])).values()].sort((a,b)=>a.start.localeCompare(b.start));
+ info=`<h2>图例与来源</h2><p>报名剩余时间<br>🟢 超过 48 小时或免约　🟡 48 小时内<br>🟠 24 小时内　🔴 12 小时内　灰色已截止</p><p>未注明截止时间：青色为雁栖湖，紫色为线上，蓝色为其他地点。</p><p>北京时间 · 活动按覆盖的节次显示，点开查看准确时间。</p><small>校历 ${escape(c.checked)}<br>公众号 ${escape(x.checked)}</small><p>${Object.entries(x.sources||{}).map(([k,v])=>escape(k)+' · '+escape(v)).join('<br>')}</p>`;
+ locate();window.onhashchange=locate;
+ setInterval(()=>{const d=stamp().slice(0,10);if(d!==today)return location.reload();render();if(opened?.length===1)show(opened)},60000);
+}).catch(()=>{$('status').textContent='周历加载失败，请刷新重试。'});

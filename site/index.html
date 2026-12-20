@@ -1,4 +1,21 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>湖畔周历 · 国科大</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#183834;font:15px/1.55 system-ui,'Microsoft Yahei',sans-serif}main{max-width:1230px;margin:auto;padding:24px}header{border-radius:24px;padding:26px 30px;background:radial-gradient(ellipse at 100% 140%,#b8e4c5 0 28%,transparent 28.4%),radial-gradient(ellipse at 86% 148%,#589b85 0 45%,transparent 45.4%),linear-gradient(120deg,#103c40,#217569);color:white}h1{font-size:29px;margin:5px 0}small,footer{font-size:12px;opacity:.82}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:18px 0}nav strong{font-size:20px;margin-right:auto}button,select{color:inherit;background:white;border:1px solid #dae5df;border-radius:12px;font:inherit;cursor:pointer;padding:8px 13px}button:hover,.on{background:#145f54;color:white}#days,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#days button{padding:8px 0;font-size:12px}#days b{display:block;font-size:18px}#days i{display:block;height:5px;width:5px;border-radius:50%;margin:3px auto;background:#f5ad49}.grid{margin-top:9px}.col{background:#fff;border-radius:14px;padding:5px;min-height:330px;min-width:0}.period{font-size:11px;color:#82948f;padding:6px 3px;min-height:100px;border-bottom:1px dashed #e5eeeb}.card{border-radius:11px;background:#e0f4ec;color:#125a4b;margin:4px 0 8px;padding:10px;font-size:13px;overflow-wrap:anywhere}.other{background:#e9effc;color:#324e83}.online{background:#f1ebff;color:#57418f}.card b,.card a{display:block;margin:5px 0}.card a{color:inherit}.card em{font-style:normal;font-size:12px;display:block;margin-top:5px}.hot{color:#a44209;font-weight:700}details{padding:10px;background:white;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.folder{background:#ffedca;color:#75400a;padding:7px;font-size:13px}footer{margin:20px 0}.note{color:#516b65;font-size:13px;margin:12px 0}#list{max-width:740px;margin:auto}.card time{font-weight:700;font-variant-numeric:tabular-nums}#list .card{padding:15px;font-size:15px}@media(max-width:760px){main{padding:12px}header{padding:18px}h1{font-size:24px}nav strong{font-size:17px}button,select{padding:7px 10px}#days{gap:3px}.grid{display:block}.col{display:none;min-height:0;padding:10px}.selected{display:block}.period{min-height:0}.card{font-size:15px}.row{font-size:14px}header small{display:block;max-width:72%}}
-.green{background:#bdeac9}.yellow{background:#ffe78a}.orange{background:#ffc28c}.red{background:#ffa69f}.past{background:#d8dcde}.unknown{background:#dae9f8}.selected-event{outline:3px solid #197263}.card{color:#173e39}</style><main><header><small>UCAS　/　雁栖湖 · 北京时间</small><h1>湖畔周历</h1><small id="stamp">正在读取活动…</small></header><nav><strong id="range"></strong><button onclick="move(-7)" aria-label="上周">‹</button><button onclick="pick(today)">今天</button><button onclick="move(7)" aria-label="下周">›</button></nav><div class="row"><button id="week" onclick="mode(false)">周课表</button><button id="due" onclick="mode(true)">预约截止</button><select id="campus" aria-label="校区筛选" onchange="render()"><option>全部校区</option><option>雁栖湖</option><option>雁栖湖＋线上</option><option>线上</option></select></div><div id="days"></div><div id="note" class="note"></div><div id="board"></div><footer id="sources"></footer></main><script src="app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2196ed">
+<title>湖畔周历 · 国科大</title>
+<link rel="stylesheet" href="week.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav aria-label="切换周次">
+<button id="prev" aria-label="上一周">‹</button>
+<button id="home" aria-label="回到本周" title="回到本周">湖畔周历<small id="range"></small></button>
+<button id="next" aria-label="下一周">›</button>
+</nav></header>
+<main><section id="grid" aria-label="活动周课表"></section>
+<p role="status" id="status">正在读取周历…</p>
+<footer><button id="about">图例与来源</button></footer></main>
+<dialog id="sheet"><button id="close" aria-label="关闭">×</button><div id="body"></div></dialog>
+</body></html>
