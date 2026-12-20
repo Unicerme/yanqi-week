@@ -1,1 +1,15 @@
-{"checked":null,"events":[],"sources":{}}
+{
+  "checked":"2026-12-21 00:41",
+  "sources":{
+    "国科大天文学院":"已核对微信海报和正文",
+    "国科大滑雪协会":"已核对微信原文及报名截止",
+    "国科大体育部":"可读预告摘要，冰乐园开放时段待核实",
+    "国科大教务部":"公开搜索未返回可核实文章",
+    "果壳帮果壳":"公开搜索未返回可核实文章",
+    "国科大吃喝玩乐学":"公开搜索未返回可核实文章"
+  },
+  "events":[
+    {"title":"天文学术报告会 · 杨元培：磁性白矮星与 M 矮星双星及长周期射电暂现源","start":"2026-12-22 14:00","end":"2026-12-22 15:00","deadline":"未注明","place":"雁栖湖西区 · 果壳咖啡厅三楼","booking":"也可线上参加，腾讯会议入口见原文海报。","source":"国科大天文学院","url":"https://mp.weixin.qq.com/s/xsN2_xqEejqVsCU1hcQ9kQ","wechat":"https://mp.weixin.qq.com/s/xsN2_xqEejqVsCU1hcQ9kQ"},
+    {"title":"第八期 · 金山岭滑雪","start":"2026-12-25","timeNote":"晚间出发，具体时间见活动群","end":"2026-12-27 19:30","deadline":"2026-12-22 18:00","place":"金山岭国际滑雪旅游度假区 · 雁栖湖校区可上车","booking":"原文微店报名，额满可能提前截止。周五晚出发，周日预计 19:30 到校。","audience":"仅限在校学生（含博后、留学生）。","source":"国科大滑雪协会","url":"https://mp.weixin.qq.com/s/wpAVSnMbOWblcu3nrYhEfw","wechat":"https://mp.weixin.qq.com/s/wpAVSnMbOWblcu3nrYhEfw"}
+  ]
+}
