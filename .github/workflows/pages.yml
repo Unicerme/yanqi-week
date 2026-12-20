@@ -29,4 +29,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      - name: Publish calendar
+        id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Allow time for the uploaded site to become visible
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - name: Retry Pages deployment once
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
