@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21 02:28",
+  "checked": "2026-12-21 13:28",
   "sources": {
     "国科大天文学院": "已检查近期推送，1 篇待核对",
     "国科大滑雪协会": "已检查近期推送，1 篇待核对",
@@ -8,7 +8,10 @@
     "果壳帮果壳": "已核对所给原文，目录待核实",
     "国科大吃喝玩乐学": "已核对所给原文，目录待核实",
     "果壳er流浪计划": "已核对所给原文，目录待核实",
-    "果壳大联盟UCAS": "已核对所给原文，目录待核实"
+    "果壳大联盟UCAS": "已核对所给原文，目录待核实",
+    "果壳户外": "已核对所给原文，目录待核实",
+    "果壳鹊桥": "已核对所给原文，目录待核实",
+    "国科大科苑山缘科考协会ASEG": "已核对所给原文，目录待核实"
   },
   "events": [
     {
@@ -88,6 +91,19 @@
       "notice": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489673&idx=1&sn=46c8ff383738f19a1e8d0977a1fe9cfa&chksm=c04e452f7dd8e2dd0f2373cf2d55b400dcdb42a65ed7c7a8c91864382bd1f61bd7bcf74d8888"
     },
     {
+      "audience": "北京在读本硕博学生，或毕业五年内且在京工作的本硕博毕业生；限单身",
+      "booking": "填写原文问卷，费用29.9元，符合转发条件可申请退款。12月27日24:00截止，12月28日公布匹配结果。",
+      "deadline": "2026-12-28 00:00",
+      "end": "2026-12-31",
+      "place": "线上",
+      "start": "2026-12-29",
+      "timeNote": "每天线上打卡约10–15分钟",
+      "title": "果壳鹊桥元旦三日CP活动",
+      "source": "果壳鹊桥",
+      "url": "https://mp.weixin.qq.com/s/O4lAdyDV-cKqJFMosvt7jg",
+      "wechat": "https://mp.weixin.qq.com/s/O4lAdyDV-cKqJFMosvt7jg"
+    },
+    {
       "audience": "",
       "booking": "扫码添加微信咨询报名；1180元/人，25人成行，45人满员，额满即止。",
       "deadline": "未注明",
@@ -125,6 +141,19 @@
       "source": "果壳帮果壳",
       "url": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ",
       "wechat": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ"
+    },
+    {
+      "audience": "有高海拔徒步经历，或到过高海拔地区且体能良好者",
+      "booking": "详见原文报名群。定金500元，总报名费预交1400元，不含往返拉萨交通。需提前自行抵达拉萨适应海拔。",
+      "deadline": "未注明",
+      "end": "2027-01-28",
+      "place": "西藏拉萨火车站集合，前往山南措玉村及库拉岗日周边",
+      "start": "2027-01-25 08:00",
+      "timeNote": "暂定，首日集合",
+      "title": "库拉岗日徒步（暂定）",
+      "source": "国科大科苑山缘科考协会ASEG",
+      "url": "https://mp.weixin.qq.com/s/OlIb1XqvdAlfNVSvx6_KVQ",
+      "wechat": "https://mp.weixin.qq.com/s/OlIb1XqvdAlfNVSvx6_KVQ"
     }
   ]
 }
