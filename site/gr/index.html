@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123d48">
+<title>天文与广义相对论 · 湖畔研习</title>
+<link rel="stylesheet" href="reader.css">
+<script defer src="course.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header><div>
+<svg viewBox="0 0 50 50" width="39" aria-hidden="true"><g stroke="#9be6cf" fill="none" stroke-width="1.6"><circle cx="25" cy="25" r="14"/><ellipse rx="24" ry="7" cx="25" cy="25" transform="rotate(-30 25 25)"/></g><circle cx="41" cy="11" r="3.2" fill="#ffc786"/></svg>
+<b>天文与广义相对论</b><a href="../">湖畔周历 ↗</a>
+</div></header>
+<main>
+<aside><div class="rule"><strong>课程目录</strong><small id="progress"></small></div>
+<progress max="56" value="0" aria-label="已完成课次"></progress>
+<nav id="weeks" aria-label="八周课程"></nav>
+<button id="all">原课与资料库 <span>↗</span></button>
+<p>预备知识：线性代数、微积分、常微分方程、狭义相对论与最小作用量原理。</p>
+<p>约定：度规号差 (−,+,+,+)，默认 G = c = 1；显式写出常数时按量纲还原。课程按北京时间排期，自测进度仅保存在当前浏览器。</p>
+</aside>
+<section>
+<div class="rule top"><label>学习日 <input aria-label="选择学习日期" type="date" id="date"></label><button id="menu">目录</button><button id="today">回到今天</button></div>
+<div id="strip" aria-label="本章七天"></div>
+<article id="lesson"></article>
+<div class="rule pager"><button id="prev">← 前一天</button><button id="finish"></button><button id="next">后一天 →</button></div>
+</section>
+</main>
+<dialog id="drawer"><form method="dialog"><button aria-label="关闭">×</button></form><div id="list"></div></dialog>
+<noscript>请启用 JavaScript 查看每日课程。<a href="https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/">MIT 原课</a></noscript>
+</body></html>
