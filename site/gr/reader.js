@@ -22,12 +22,16 @@ function sources(d,v){
  <div class="source"><b>David Tong · Part III　${scope}</b>
  ${t.map(s=>`<p class="ref">${link(s.url,'§'+s.title)}<br>${link(s.pdf,'PDF 印刷页 '+s.pages)}${s.eq?'　节内公式 '+s.eq:''}${s.figs.map(([id,p])=>'　'+link(s.pdf.split('#')[0]+'#page='+p,'图 '+id)).join('')}</p>`).join('')}
  <small>公式范围和图号按 PDF 标注；网页版本的编号可能不同。</small>
- ${tasks.length?`<div class="links">${tasks.map(([url,k,i])=>link(url,`例题单 ${k} · 第 ${i} 题`)).join('')}</div>`:''}</div>
+ ${tasks.length?`<div class="links">${tasks.map(([url,k,i,name])=>link(url,`例题单 ${k} · 第 ${i} 题${name?'　'+name:''}`)).join('')}</div>`:''}</div>
  <p class="note">例题与解答为本站编写。课程大纲、整讲与原习题请见 <button id="sources">资料库 ↗</button></p>`;
 }
 function blocks(d){
  let k=0;
  return d.blocks.map(([type,val])=>{
+  if(type==='proof'){
+   const {hand:h,tong:t}=d.reading;
+   return `<h2 id="proof">${val}</h2><div class="sources-inline">对读　${link(h.page_url,`Hughes ${h.lecture} · 页 ${pages(h.page,h.end_page)}`)} ${t.map(s=>link(s.pdf,`Tong §${s.title.split(' ')[0]} · ${s.pages}`)).join(' ')} ${d.extra.map(([url,label])=>link(url,label.split(' · ')[0])).join(' ')}</div>`;
+  }
   if(type==='h')return `<h2>${val}</h2>`;
   if(type==='m')return `<div class="derivation"><div tabindex="0">${val}</div><small>(${d.n}.${++k})</small></div>`;
   return `<p>${val}</p>`;
@@ -36,9 +40,16 @@ function blocks(d){
 function contents(d,v,eq){
  return `<div class="kicker">第 ${d.w+1} 章　${weeks[d.w].title}　/　${pad(n)} · ${end}</div>
  <h1>${d.topic}</h1><p class="question">${d.question}</p>
- <div class="shortcuts"><button data-section="lab">计算图 ↓</button><button data-section="quiz">自测与解答 ↓</button><button data-section="refsHere">原课与手稿 ↓</button></div>
+ <div class="shortcuts"><button data-section="proof">展开推导 ↓</button><button data-section="lab">计算图 ↓</button><button data-section="quiz">自测与解答 ↓</button><button data-section="refsHere">原课与手稿 ↓</button></div>
  <div class="formula"><img width="${Math.round(eq.width*.61)}" alt="${d.formula}" src="data:image/png;base64,${eq.png}"></div>
- <h2>${d.lead}</h2>${sketch(d.n)}${blocks(d)}
+ <details class="listen"><summary>跟听 · MIT 第 ${v.n} 讲　${d.reading.video.scope}</summary>
+ <p>${d.reading.prompt}</p>
+ ${d.reading.cues.map(([s,c])=>link(at(v,s),`${stamp(s)}　${c}`)).join('')}
+ <small>按官方字幕转述，时间指向原录像。${d.reading.video.note}</small></details>
+ <h2>${d.lead}</h2>${sketch(d.n)}
+ <details class="listen"><summary>图解依据 · 对照原板书与手稿</summary><p>${d.reading.observed}</p>
+ ${d.reading.originals.map(([u,t])=>link(u,t)).join('')}${link(at(v,d.reading.frame),'课堂原画面 · '+stamp(d.reading.frame))}<small>本站按正文符号重新绘制，比例和算例以图注为准。</small></details>
+ ${blocks(d)}
  <figure id="lab"></figure>
  <div class="quiz" id="quiz"><h2>自测一 · 基本计算</h2><p>${d.exercise}</p><details><summary>展开验算</summary><p>${d.answer}</p></details></div>
  <div class="quiz advanced"><h2>自测二 · 迁移与判断</h2><p>${d.challenge}</p><details><summary>查看推理过程</summary><p>${d.solution}</p></details></div>
@@ -59,6 +70,11 @@ function render(){
  document.title=`${pad(n)} · ${d.topic} | 天文与广义相对论`;
  $('date').value=d.date;renderNav();
  $('lesson').innerHTML=contents(d,v,eq);
+ document.querySelectorAll('[data-series]').forEach(btn=>btn.onclick=()=>{
+   const on=btn.getAttribute('aria-pressed')!=='true';
+   btn.setAttribute('aria-pressed',String(on));
+   document.querySelector(`[data-line="${btn.dataset.series}"]`).style.display=on?'':'none';
+ });
  document.querySelectorAll('[data-section]').forEach(btn=>btn.onclick=()=>$(btn.dataset.section).scrollIntoView({block:'start'}));
  $('sources').onclick=()=>directory(true);
  drawLab(d.n);

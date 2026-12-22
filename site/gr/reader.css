@@ -88,3 +88,6 @@ figure input{min-width:96px}figure label{flex-wrap:wrap}figcaption{margin-top:9p
 .sketch svg{display:block;width:min(100%,445px);margin:10px auto}
 .sketch p{font-size:14px;color:#496871;line-height:1.75}
 @media(max-width:600px){.sketch{padding:12px 9px}.sketch b{font-size:15px}.sketch p{font-size:13px}}
+.listen{margin:12px 0 18px;border-left:3px solid #9dcfc0;background:#f4f9f7;border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px}
+.listen summary{margin:0;color:#155f55;cursor:pointer}.listen p{font-size:15px;line-height:1.75}.listen a{display:block;margin:9px 0;font-variant-numeric:tabular-nums}.listen a,.sources-inline a{color:#087566}.listen small{display:block;line-height:1.65;color:#416064}.sources-inline{font-size:13px;line-height:2;color:#647c78}.sources-inline a{display:inline-block;margin-right:10px;overflow-wrap:anywhere;max-width:100%}
+.sketch [data-series]{cursor:pointer}.sketch .keys{display:flex;flex-wrap:wrap;gap:8px}.keys button{background:#e5f3ee;padding:4px 10px;border-radius:8px;color:#0f6659;font-size:13px}.keys button:nth-child(2){color:#9e451a;background:#ffeddc}.keys button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
