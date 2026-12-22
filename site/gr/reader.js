@@ -8,13 +8,41 @@ try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
 const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
 const home='https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/';
 const tong='https://davidtong.org/teaching/general-relativity/';
-function reading(i){
- if(i===42)return link('https://arxiv.org/abs/astro-ph/9606001','引力透镜讲义');
- if(i>=36&&i<=38)return link('https://einsteintoolkit.org/thornguide/EinsteinInitialData/TOVSolver/documentation.html','Einstein Toolkit · TOV');
- if(i>=43&&i<=49)return link('https://arxiv.org/abs/1608.01940','LIGO / Virgo · GW150914');
- if(i===56)return link('https://arxiv.org/abs/1710.05835','GW170817 · 标准汽笛');
- if(i>=50)return link('https://arxiv.org/abs/astro-ph/9905116','Hogg · 宇宙学距离');
- return link('https://arxiv.org/abs/gr-qc/9712019','Carroll 讲义');
+const stamp=t=>[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(pad).join(':');
+const at=(v,t)=>`${v.video}&t=${t}s`;
+const pages=(a,b)=>a===b?a:`${a}–${b}`;
+function sources(d,v){
+ const {video:l,hand:h,tong:t,frames,scope,tasks}=d.reading;
+ return `<h2>原课与推导依据</h2>
+ ${d.extra.length?`<div class="links extra">${d.extra.map(([url,label])=>link(url,label)).join('')}</div>`:''}
+ <div class="source"><b>MIT 8.962 · 第 ${v.n} 讲　${l.scope}</b><p class="note">${v.title}</p>
+ <p>${l.note}</p><div class="links">${link(at(v,l.start),`▶ ${stamp(l.start)} – ${stamp(l.end)}`)}${link(v.url,'原课与字幕')}${link(v.transcript,'英文讲稿 PDF')}${link(v.video,'完整视频')}${link(v.download,'MP4')}</div>
+ <details class="boards"><summary>对照课堂板书 · ${frames.length} 个时刻</summary>${frames.map(([sec,note])=>`<p>${link(at(v,sec),stamp(sec))} ${note}</p>`).join('')}<small>时间链接指向原录像。取样可能受镜头和清晰度限制，公式请同时对照手稿。</small></details></div>
+ <div class="source"><b>Scott Hughes · 配套手稿　${h.scope}</b><p>${h.note}</p><div class="links">${link(h.page_url,`讲稿 ${pad(h.lecture)} · PDF 第 ${pages(h.page,h.end_page)} 页`)}${h.figure_pages.map(p=>link(h.note_url+'#page='+p,`读图 · 第 ${p} 页`)).join('')}</div></div>
+ <div class="source"><b>David Tong · Part III　${scope}</b>
+ ${t.map(s=>`<p class="ref">${link(s.url,'§'+s.title)}<br>${link(s.pdf,'PDF 印刷页 '+s.pages)}${s.eq?'　节内公式 '+s.eq:''}${s.figs.map(([id,p])=>'　'+link(s.pdf.split('#')[0]+'#page='+p,'图 '+id)).join('')}</p>`).join('')}
+ <small>公式范围和图号按 PDF 标注；网页版本的编号可能不同。</small>
+ ${tasks.length?`<div class="links">${tasks.map(([url,k,i])=>link(url,`例题单 ${k} · 第 ${i} 题`)).join('')}</div>`:''}</div>
+ <p class="note">例题与解答为本站编写。课程大纲、整讲与原习题请见 <button id="sources">资料库 ↗</button></p>`;
+}
+function blocks(d){
+ let k=0;
+ return d.blocks.map(([type,val])=>{
+  if(type==='h')return `<h2>${val}</h2>`;
+  if(type==='m')return `<div class="derivation"><div tabindex="0">${val}</div><small>(${d.n}.${++k})</small></div>`;
+  return `<p>${val}</p>`;
+ }).join('');
+}
+function contents(d,v,eq){
+ return `<div class="kicker">第 ${d.w+1} 章　${weeks[d.w].title}　/　${pad(n)} · ${end}</div>
+ <h1>${d.topic}</h1><p class="question">${d.question}</p>
+ <div class="shortcuts"><button data-section="lab">计算图 ↓</button><button data-section="quiz">自测与解答 ↓</button><button data-section="refsHere">原课与手稿 ↓</button></div>
+ <div class="formula"><img width="${Math.round(eq.width*.61)}" alt="${d.formula}" src="data:image/png;base64,${eq.png}"></div>
+ <h2>${d.lead}</h2>${sketch(d.n)}${blocks(d)}
+ <figure id="lab"></figure>
+ <div class="quiz" id="quiz"><h2>自测一 · 基本计算</h2><p>${d.exercise}</p><details><summary>展开验算</summary><p>${d.answer}</p></details></div>
+ <div class="quiz advanced"><h2>自测二 · 迁移与判断</h2><p>${d.challenge}</p><details><summary>查看推理过程</summary><p>${d.solution}</p></details></div>
+ <div id="refsHere">${sources(d,v)}</div>`;
 }
 function renderNav(){
  const d=days[n-1];
@@ -30,17 +58,10 @@ function render(){
  const d=days[n-1],v=mit[d.lecture-1],eq=equations[n-1];
  document.title=`${pad(n)} · ${d.topic} | 天文与广义相对论`;
  $('date').value=d.date;renderNav();
- $('lesson').innerHTML=`<div class="kicker">第 ${d.w+1} 章　${weeks[d.w].title}　/　${pad(n)} · ${end}</div>
- <h1>${d.topic}</h1><p class="question">${d.question}</p>
- <div class="formula"><img width="${Math.round(eq.width*.61)}" alt="${d.formula}" src="data:image/png;base64,${eq.png}"></div>
- <h2>推导</h2>${d.steps.map(t=>`<p>${t}</p>`).join('')}
- <div class="quiz"><h2>动手算一次</h2><p>${d.exercise}</p><details><summary>展开验算</summary><p>${d.answer}</p></details></div>
- <figure></figure><h2>原课与延伸阅读</h2>
- <p class="note">MIT 8.962 · 第 ${v.n} 讲（整讲） · ${v.title}</p>
- <div class="links">${link(v.url,'原课与字幕')}${link(v.video,'YouTube 原视频')}${link(v.download,'MP4 备用')}${link(d.notes,`Tong §${d.section}`)}${reading(n)}</div>
- <p class="note">每日题目为自编，录像和讲义供对照相关主题。<button id="sources">全部课次和习题 ↗</button></p>`;
+ $('lesson').innerHTML=contents(d,v,eq);
+ document.querySelectorAll('[data-section]').forEach(btn=>btn.onclick=()=>$(btn.dataset.section).scrollIntoView({block:'start'}));
  $('sources').onclick=()=>directory(true);
- drawLab(d.w);
+ drawLab(d.n);
  window.scrollTo(0,0);
 }
 function go(i){
@@ -48,7 +69,7 @@ function go(i){
  if(i>=1&&i<=end){if(location.hash==='#'+i)render();else location.hash=i}
 }
 function directory(showSources=false){
- $('list').innerHTML=`<h2>八周 · 每日一题</h2><p class="note">${$('progress').textContent}　·　进度仅保存在本浏览器</p>
+ $('list').innerHTML=`<h2>八周 · 每日一课</h2><p class="note">${$('progress').textContent}　·　进度仅保存在本浏览器</p>
  ${weeks.map((w,i)=>`<details ${days[n-1].w===i?'open':''}><summary>${pad(i+1)}　${w.title}</summary>${days.filter(d=>d.w===i).map(d=>`<button class="entry" data-d="${d.n}" aria-current="${n===d.n}"><span>${d.date.slice(5)}</span>${done.has(d.n)?'✓ ':''}${d.topic}</button>`).join('')}</details>`).join('')}
  ${document.querySelector('aside p:last-child').outerHTML}
  <h2 id="refs">课程与习题</h2><p>Scott Hughes · MIT 研究生课，2020 春季录像；公开习题另取自 2006 年春季。</p>
@@ -57,6 +78,9 @@ function directory(showSources=false){
  ${link(tong,'六章讲义与四套习题')}
  <p>国科大 · 中文课程大纲</p>
  ${link('https://jwba.ucas.ac.cn/sc/course/courseplan/244454','田雨等 · 广义相对论')}${link('https://jwba.ucas.ac.cn/sc/course/courseplan/235497','韩文标等 · 广义相对论基础及应用')}
+ ${link('https://jwba.ucas.ac.cn/sc/course/courseplan/289609','高长军等 · 广义相对论（天文方向）')}
+ <p>国科大链接为课程大纲。各课附 MIT 课堂实录、官方转录、教师手写稿及剑桥讲义。标为“背景”的材料只涉及相关概念。</p>
+ ${link('https://web.mit.edu/sahughes/www/8.962/SP2020/','Hughes · 手写讲义与补充材料')}
  <h2>原课索引</h2>${mit.map(v=>`<p>${link(v.url,pad(v.n)+' · '+v.title)}</p>`).join('')}`;
  $('drawer').showModal();$('drawer').scrollTop=showSources?$('refs').offsetTop-18:0;
 }

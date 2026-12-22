@@ -66,3 +66,25 @@ dialog h2:first-child{margin-top:0}
  figure{padding:14px 10px;margin:20px -5px}figure .rule{flex-wrap:wrap}figure label{flex-wrap:wrap}
  .kicker{letter-spacing:.02em}.links a{padding:7px 9px;font-size:13px}
 }
+article{font-family:system-ui,'Microsoft YaHei',sans-serif;word-break:normal}
+article h2{margin-top:32px;font-size:20px;line-height:1.55;letter-spacing:.015em}
+article p{line-height:2;color:#23444d}
+.shortcuts{display:flex;flex-wrap:wrap;gap:7px 19px;margin:17px 0 2px;color:var(--green);font-size:14px}
+#refsHere,#lab,#quiz{scroll-margin:20px}
+.derivation{display:flex;gap:8px;align-items:center;margin:15px 0;padding:4px 0;color:#113e49}
+.derivation div{overflow-x:auto;min-width:0;flex:1;scrollbar-width:thin;scrollbar-color:#b6d2cb transparent}
+.derivation math{font-size:1.2rem;width:max-content;min-width:100%;margin:0;padding:10px 3px}
+.derivation small{flex:none;color:#64817e;font-variant-numeric:tabular-nums}
+.source{margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--line);font-size:15px}
+.source p{font-size:15px;line-height:1.8}.source .note{font-size:13px}
+.ref,.boards p{font-size:14px!important}.ref a,.boards a,#sources{color:var(--green);font-weight:550}
+.boards{background:#f6f9f8;padding:11px 15px;border-radius:10px;margin-top:16px}.boards summary{margin:0}
+.advanced{border-color:#289381} .quiz h2{font-size:17px}.quiz details[open] p{padding:9px 14px;background:#faf8f3;border-radius:8px}
+#refsHere{margin-top:36px;border-top:1px solid var(--line)}
+figure input{min-width:96px}figure label{flex-wrap:wrap}figcaption{margin-top:9px}figure svg{overflow:visible}
+@media(max-width:600px){.derivation{display:block;position:relative;margin:15px 0;padding:0 0 12px}.derivation small{position:absolute;bottom:-4px;right:0;font-size:11px}.derivation math{font-size:1.07rem}article h2{font-size:18px;margin-top:22px}.source p{font-size:14px}.shortcuts{font-size:13px;gap:5px 13px}.source .links a{font-size:13px;overflow-wrap:anywhere}figure output{font-size:13px}.formula{min-height:77px;padding:12px 0}}
+
+.sketch{margin:18px auto;padding:16px 18px;border:1px solid #d5e7e2;border-radius:14px;background:#fbfdfc}
+.sketch svg{display:block;width:min(100%,445px);margin:10px auto}
+.sketch p{font-size:14px;color:#496871;line-height:1.75}
+@media(max-width:600px){.sketch{padding:12px 9px}.sketch b{font-size:15px}.sketch p{font-size:13px}}
