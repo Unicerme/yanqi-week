@@ -1,12 +1,66 @@
 {
-  "checked": "2026-12-25 10:38",
+  "checked": "2026-12-26 10:23",
   "events": [
+    {
+      "title": "国家重点研发计划项目现场核查评审会",
+      "place": "中关村-东平房130会议室",
+      "start": "2026-12-28 10:04",
+      "end": "2026-12-28 19:04",
+      "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=aa730dbacc0e4ece9729183985805126",
+      "source": "国科大活动日历",
+      "deadline": "未注明"
+    },
+    {
+      "title": "国家重点研发计划项目课题绩效评价评审会",
+      "place": "教学楼N301",
+      "start": "2026-12-29 08:10",
+      "end": "2026-12-29 20:10",
+      "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=9bc7ae74b224483ea6eb66b918398634",
+      "source": "国科大活动日历",
+      "deadline": "未注明"
+    },
+    {
+      "title": "“SEM工商管理”系列讲座",
+      "place": "中关村校区教学楼S406",
+      "start": "2026-12-29 10:00",
+      "end": "2026-12-29 11:30",
+      "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=055570bd5c1a4319aa9cedfba5830720",
+      "source": "国科大活动日历",
+      "deadline": "未注明"
+    },
+    {
+      "title": "“SEM经济学”系列讲座",
+      "place": "中关村校区教学楼S406",
+      "start": "2026-12-29 14:00",
+      "end": "2026-12-29 16:30",
+      "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=27b7af1c9bb54524bf6867d485a44448",
+      "source": "国科大活动日历",
+      "deadline": "未注明"
+    },
+    {
+      "title": "\"许国志管理科学讲座\" 青年学者论坛",
+      "place": "线上 · 入口见原文",
+      "start": "2026-12-30 14:00",
+      "end": "2026-12-30 15:30",
+      "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=6ee42a447fd34fa294918ce04d190709",
+      "source": "国科大活动日历",
+      "deadline": "未注明"
+    },
     {
       "title": "Module 4 for ANSO-BIDI School 2026 Fall",
       "place": "线上 · 入口见原文",
       "start": "2026-12-30 19:30",
       "end": "2026-12-30 21:00",
       "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=9049909e5c6c4c26ba8f6c140fb2d578",
+      "source": "国科大活动日历",
+      "deadline": "未注明"
+    },
+    {
+      "title": "\"许国志管理科学讲座\" 青年学者论坛",
+      "place": "线上 · 入口见原文",
+      "start": "2027-01-06 10:00",
+      "end": "2027-01-06 11:30",
+      "url": "https://calendar.ucas.ac.cn/index/calDetail.do?id=aa3dff2841e94b96bf59251320ec0987",
       "source": "国科大活动日历",
       "deadline": "未注明"
     },
