@@ -1,60 +1,20 @@
 {
-  "checked": "2026-12-27 12:14",
+  "checked": "2026-12-28 07:00",
   "sources": {
-    "国科大天文学院": "已检查近期推送",
-    "国科大滑雪协会": "已检查近期推送",
-    "国科大体育部": "已检查近期推送",
-    "国科大教务部": "已检查近期推送",
-    "果壳帮果壳": "仅有此前提供的原文，今日目录检查中断",
-    "国科大吃喝玩乐学": "仅有此前提供的原文，今日目录未核实",
-    "果壳er流浪计划": "仅有此前提供的原文，今日目录未核实",
-    "果壳大联盟UCAS": "仅有此前提供的原文，今日目录未核实",
-    "果壳户外": "仅有此前提供的原文，今日目录未核实",
-    "果壳鹊桥": "仅有此前提供的原文，今日目录未核实",
+    "国科大天文学院": "今日目录未核实",
+    "国科大滑雪协会": "今日目录未核实",
+    "国科大体育部": "仅有此前提供的原文，今日目录未核实",
+    "国科大教务部": "仅有此前提供的原文，今日目录未核实",
+    "果壳帮果壳": "已检查近期推送，12 篇待核对",
+    "国科大吃喝玩乐学": "已检查近期推送，6 篇待核对",
+    "果壳er流浪计划": "已检查近期推送",
+    "果壳大联盟UCAS": "已检查近期推送，10 篇待核对",
+    "果壳户外": "已检查近期推送，14 篇待核对",
+    "果壳鹊桥": "仅有此前提供的原文，今日目录检查中断",
     "国科大科苑山缘科考协会ASEG": "仅有此前提供的原文，今日目录未核实",
     "宇宙客厅": "仅有此前提供的原文，今日目录未核实"
   },
   "events": [
-    {
-      "title": "第八期 · 金山岭滑雪",
-      "start": "2026-12-25",
-      "timeNote": "晚间出发，具体时间见活动群",
-      "end": "2026-12-27 19:30",
-      "deadline": "2026-12-22 18:00",
-      "place": "金山岭国际滑雪旅游度假区 · 雁栖湖校区可上车",
-      "booking": "原文微店报名，额满可能提前截止。周五晚出发，周日预计 19:30 到校。",
-      "audience": "仅限在校学生（含博后、留学生）。",
-      "source": "国科大滑雪协会",
-      "url": "https://mp.weixin.qq.com/s/wpAVSnMbOWblcu3nrYhEfw",
-      "wechat": "https://mp.weixin.qq.com/s/wpAVSnMbOWblcu3nrYhEfw"
-    },
-    {
-      "audience": "国科大学生有报名优惠",
-      "booking": "扫码进群咨询报名；周末报名价880元/人",
-      "deadline": "未注明",
-      "end": "2026-12-27",
-      "place": "校外：北京芍药居地铁站E口集合，前往内蒙古乌兰布统",
-      "start": "2026-12-25 07:30",
-      "timeNote": "集合时间以出发前一天通知为准；末日预计19:30抵达芍药居解散。",
-      "title": "乌兰布统塞北雪乡之旅（第三期）",
-      "source": "果壳大联盟UCAS",
-      "url": "https://mp.weixin.qq.com/s/lJNo8zbKOxxY1WE6fgqEWQ",
-      "wechat": "https://mp.weixin.qq.com/s/lJNo8zbKOxxY1WE6fgqEWQ"
-    },
-    {
-      "audience": "具有中国科学院大学学籍的在校生，玉泉路、中关村、奥运村校区学生也可报名；教职工、博士后、联合培养生不可参加",
-      "booking": "每队6人（含队长1人），性别不限。先扫码提交组队信息并选定队长，再由全体队员在果壳门户完成报名。活动当天须携带校园卡。",
-      "deadline": "2026-12-21 12:00",
-      "end": "2026-12-27 17:00",
-      "place": "怀北国际滑雪场1号雪道（大巴从雁栖湖校区统一出发）",
-      "start": "2026-12-27 09:00",
-      "timeNote": "由 12 月 26 日改至 27 日，原海报末轮颁奖至 17:10。",
-      "title": "2026年国科大冰雪挑战赛",
-      "source": "国科大体育部",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489665&idx=1&sn=2bba237aaeb26c6f56909fc321a63362&chksm=c03c6c25457446a4721bd7cb350c2786480026548041c0d06f76673f013ff61913edf6abef33",
-      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489665&idx=1&sn=2bba237aaeb26c6f56909fc321a63362&chksm=c03c6c25457446a4721bd7cb350c2786480026548041c0d06f76673f013ff61913edf6abef33",
-      "notice": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489673&idx=1&sn=46c8ff383738f19a1e8d0977a1fe9cfa&chksm=c04e452f7dd8e2dd0f2373cf2d55b400dcdb42a65ed7c7a8c91864382bd1f61bd7bcf74d8888"
-    },
     {
       "title": "天文学术报告会 · 持续活跃重复暴FRB 20190520B的发现及其传播特性研究",
       "start": "2026-12-28 14:00",
@@ -95,6 +55,19 @@
       "wechat": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg"
     },
     {
+      "audience": "",
+      "booking": "扫码通过微信咨询报名，确认后可预交定金；25 人成行，45 人满员，额满即止。",
+      "deadline": "未注明",
+      "end": "2027-01-03",
+      "place": "内蒙古乌兰布统景区；集合点为国科大雁栖湖校区、魏公村地铁站、良乡大学城。",
+      "start": "2026-12-31",
+      "timeNote": "中午出发，出发时间可协调调整；1 月 3 日返京。",
+      "title": "乌兰布统元旦四天三晚跨年之旅",
+      "source": "果壳er流浪计划",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzY5NTQ2Mjc2Ng==&mid=2247484166&idx=1&sn=12a9e1e890f6220bd6bb174d23220786&chksm=f52644d2dd0618b48a77fdd593cd8cfb744629f3d2743da7709706c58c6edf47e316186e554f",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzY5NTQ2Mjc2Ng==&mid=2247484166&idx=1&sn=12a9e1e890f6220bd6bb174d23220786&chksm=f52644d2dd0618b48a77fdd593cd8cfb744629f3d2743da7709706c58c6edf47e316186e554f"
+    },
+    {
       "audience": "仅面向国科大师生",
       "booking": "免预约，到场签到即可参加。",
       "deadline": "无需预约",
@@ -132,6 +105,19 @@
       "source": "果壳帮果壳",
       "url": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ",
       "wechat": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ"
+    },
+    {
+      "audience": "本硕博学生；参加者须身体健康，未成年人须由法定监护人监护。",
+      "booking": "可通过小程序或微信报名，预付定金200元，出发前2天补齐尾款；发文时即将满员。",
+      "deadline": "未注明",
+      "end": "2027-01-03 19:00",
+      "place": "雁栖湖校区东区正门上车；另设芍药居或附近地铁站上车点。目的地为多伦湖、锡林郭勒草原和乌兰布统草原等地。",
+      "start": "2027-01-01 08:30",
+      "timeNote": "08:30为雁栖湖上车时间；市区上车时间为07:30，集合安排以出发前一天通知为准。1月3日预计19:00抵达北京后解散。",
+      "title": "元旦多伦湖冬捕与雪原越野",
+      "source": "果壳帮果壳",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MTY1Mjc0NQ==&mid=2247634918&idx=2&sn=227da4bfc32f40830175c12e76250c84&chksm=cf1ee3a5bf4b113c813a69e99090e6649bb1030b9f0592acdd4f7615ddfc552c8e17f7934b3f",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=Mzg2MTY1Mjc0NQ==&mid=2247634918&idx=2&sn=227da4bfc32f40830175c12e76250c84&chksm=cf1ee3a5bf4b113c813a69e99090e6649bb1030b9f0592acdd4f7615ddfc552c8e17f7934b3f"
     },
     {
       "audience": "有高海拔徒步经历，或到过高海拔地区且体能良好者",
