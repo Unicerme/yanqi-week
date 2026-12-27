@@ -1,55 +1,20 @@
 {
-  "checked": "2026-12-21 13:28",
+  "checked": "2026-12-27 12:14",
   "sources": {
-    "国科大天文学院": "已检查近期推送，1 篇待核对",
-    "国科大滑雪协会": "已检查近期推送，1 篇待核对",
-    "国科大体育部": "已检查近期推送，2 篇待核对",
-    "国科大教务部": "已核对所给原文，目录检查中断",
-    "果壳帮果壳": "已核对所给原文，目录待核实",
-    "国科大吃喝玩乐学": "已核对所给原文，目录待核实",
-    "果壳er流浪计划": "已核对所给原文，目录待核实",
-    "果壳大联盟UCAS": "已核对所给原文，目录待核实",
-    "果壳户外": "已核对所给原文，目录待核实",
-    "果壳鹊桥": "已核对所给原文，目录待核实",
-    "国科大科苑山缘科考协会ASEG": "已核对所给原文，目录待核实"
+    "国科大天文学院": "已检查近期推送",
+    "国科大滑雪协会": "已检查近期推送",
+    "国科大体育部": "已检查近期推送",
+    "国科大教务部": "已检查近期推送",
+    "果壳帮果壳": "仅有此前提供的原文，今日目录检查中断",
+    "国科大吃喝玩乐学": "仅有此前提供的原文，今日目录未核实",
+    "果壳er流浪计划": "仅有此前提供的原文，今日目录未核实",
+    "果壳大联盟UCAS": "仅有此前提供的原文，今日目录未核实",
+    "果壳户外": "仅有此前提供的原文，今日目录未核实",
+    "果壳鹊桥": "仅有此前提供的原文，今日目录未核实",
+    "国科大科苑山缘科考协会ASEG": "仅有此前提供的原文，今日目录未核实",
+    "宇宙客厅": "仅有此前提供的原文，今日目录未核实"
   },
   "events": [
-    {
-      "audience": "国科大学生",
-      "booking": "通过果壳门户的“果壳体育服务”选择冰场时段预约，每时段限20人，约满即止；上冰前须自行购买意外伤害保险。",
-      "deadline": "未注明",
-      "end": "",
-      "place": "雁栖湖西区 · 网球场北侧",
-      "start": "2026-12-21",
-      "timeNote": "分时段开放，以果壳门户可预约场次为准。",
-      "title": "果壳冰乐园试运营",
-      "source": "国科大体育部",
-      "url": "https://mp.weixin.qq.com/s/VYDitax1yxP7aNXpnazbEQ",
-      "wechat": "https://mp.weixin.qq.com/s/VYDitax1yxP7aNXpnazbEQ"
-    },
-    {
-      "title": "星轨归至·共聚冬至｜天文学院包饺子",
-      "start": "2026-12-21 13:30",
-      "end": "2026-12-21 16:00",
-      "deadline": "2026-12-19 15:00",
-      "place": "雁栖湖西区 · 二食堂二楼",
-      "booking": "原文扫码填表后加入活动群，预计 50 人，额满即止。",
-      "audience": "天文与空间科学学院全体学生",
-      "source": "国科大天文学院",
-      "url": "https://mp.weixin.qq.com/s/kGpFsWsELqHBC-NU0R_hBw",
-      "wechat": "https://mp.weixin.qq.com/s/kGpFsWsELqHBC-NU0R_hBw"
-    },
-    {
-      "title": "天文学术报告会 · 杨元培：磁性白矮星与 M 矮星双星及长周期射电暂现源",
-      "start": "2026-12-22 14:00",
-      "end": "2026-12-22 15:00",
-      "deadline": "未注明",
-      "place": "雁栖湖西区 · 果壳咖啡厅三楼",
-      "booking": "也可线上参加，腾讯会议入口见原文海报。",
-      "source": "国科大天文学院",
-      "url": "https://mp.weixin.qq.com/s/xsN2_xqEejqVsCU1hcQ9kQ",
-      "wechat": "https://mp.weixin.qq.com/s/xsN2_xqEejqVsCU1hcQ9kQ"
-    },
     {
       "title": "第八期 · 金山岭滑雪",
       "start": "2026-12-25",
@@ -91,6 +56,19 @@
       "notice": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489673&idx=1&sn=46c8ff383738f19a1e8d0977a1fe9cfa&chksm=c04e452f7dd8e2dd0f2373cf2d55b400dcdb42a65ed7c7a8c91864382bd1f61bd7bcf74d8888"
     },
     {
+      "title": "天文学术报告会 · 持续活跃重复暴FRB 20190520B的发现及其传播特性研究",
+      "start": "2026-12-28 14:00",
+      "end": "2026-12-28 15:00",
+      "place": "中国科学院大学雁栖湖校区果壳咖啡厅(西区)三楼",
+      "timeNote": "时间、地点据微信读书所载讲座摘要，详情请核对原文。",
+      "booking": "",
+      "audience": "",
+      "deadline": "未注明",
+      "source": "国科大天文学院",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzIyODQ4NTc3MA==&mid=2247502435&idx=1&sn=e271a6179930ac4641a14dddf874e2e2&chksm=e91708fcc7cfefbe0a71e2e456173a5a5c6a488c863b7a29cd86adf3bd68d413a62eb25f25bf",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzIyODQ4NTc3MA==&mid=2247502435&idx=1&sn=e271a6179930ac4641a14dddf874e2e2&chksm=e91708fcc7cfefbe0a71e2e456173a5a5c6a488c863b7a29cd86adf3bd68d413a62eb25f25bf"
+    },
+    {
       "audience": "北京在读本硕博学生，或毕业五年内且在京工作的本硕博毕业生；限单身",
       "booking": "填写原文问卷，费用29.9元，符合转发条件可申请退款。12月27日24:00截止，12月28日公布匹配结果。",
       "deadline": "2026-12-28 00:00",
@@ -115,6 +93,19 @@
       "source": "果壳er流浪计划",
       "url": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg",
       "wechat": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg"
+    },
+    {
+      "audience": "仅面向国科大师生",
+      "booking": "免预约，到场签到即可参加。",
+      "deadline": "无需预约",
+      "end": "2026-12-31 19:00",
+      "place": "果壳冰乐园（西区网球场北侧）",
+      "start": "2026-12-31 18:00",
+      "timeNote": "17:30起可提前换鞋。",
+      "title": "果壳冰乐园跨年奇幻夜",
+      "source": "国科大体育部",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489715&idx=1&sn=850bb15c11b7bbc6acd6725443636154&chksm=c045979e30f8f3cd82bbc581d50606a7d4d38c64626033de87e54d5c73cb555c631dc83a2388",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489715&idx=1&sn=850bb15c11b7bbc6acd6725443636154&chksm=c045979e30f8f3cd82bbc581d50606a7d4d38c64626033de87e54d5c73cb555c631dc83a2388"
     },
     {
       "audience": "国科大学生有报名优惠",
