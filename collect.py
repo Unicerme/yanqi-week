@@ -14,7 +14,6 @@ def event(url):
     place=re.split('主讲人：|联系人：|联系方式：|开始时间：',rest)[0].strip()
     start,end=re.search(r'开始时间：\s*(.{16})\s*结束时间：\s*(.{16})',rest).groups()
     for dt in [start,end]:datetime.strptime(dt,'%Y-%m-%d %H:%M')
-    if end<now.strftime('%Y-%m-%d %H:%M'):return
     if re.search('线上|会议号|会议ID|腾讯会议|zoom|直播',place,re.I):place='线上 · 入口见原文'
     if len(title)>150 or len(place)>90 or re.search(r'\d{6}|https?:|密码',place):place='见原文'
     if len(title)>150 or re.search('工作会议|党政联席|办公会',title):return
@@ -26,6 +25,13 @@ for i in range(3):
     if i<2:page=get(base+page.select_one('a.up-n')['href'])
 if not urls:raise RuntimeError('Calendar unavailable')
 with ThreadPoolExecutor(3) as pool:events=sorted(filter(None,pool.map(event,sorted(urls)[:65])),key=lambda e:e['start'])
-Path('site/calendar.json').write_text(json.dumps(dict(checked=now.strftime('%Y-%m-%d %H:%M'),events=events),ensure_ascii=False,indent=2),encoding='utf8')
+target=Path('site/calendar.json')
+checked=now.strftime('%Y-%m-%d %H:%M')
+prior=json.loads(target.read_text('utf8'))['events'] if target.exists() else []
+# Preserve completed sessions; a fresh record for the same calendar URL supersedes it.
+archive={e['url']:e for e in prior if (e.get('end') or e['start'])<checked}
+archive.update((e['url'],e) for e in events)
+events=sorted(archive.values(),key=lambda e:e['start'])
+target.write_text(json.dumps(dict(checked=checked,events=events),ensure_ascii=False,indent=2),encoding='utf8')
 print(len(events),'events')
 
