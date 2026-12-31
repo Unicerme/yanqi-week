@@ -1,18 +1,18 @@
 {
-  "checked": "2026-12-31 07:03",
+  "checked": "2027-01-01 07:00",
   "sources": {
-    "国科大天文学院": "今日目录未核实",
-    "国科大滑雪协会": "今日目录未核实",
-    "国科大体育部": "已检查近期推送",
-    "国科大教务部": "已检查近期推送",
-    "果壳帮果壳": "已检查近期推送，7 篇待核对",
-    "国科大吃喝玩乐学": "已检查近期推送，4 篇待核对",
-    "果壳er流浪计划": "仅有此前提供的原文，今日目录检查中断",
-    "果壳大联盟UCAS": "仅有此前提供的原文，今日目录未核实",
-    "果壳户外": "仅有此前提供的原文，今日目录未核实",
-    "果壳鹊桥": "仅有此前提供的原文，今日目录未核实",
+    "国科大天文学院": "已检查近期推送",
+    "国科大滑雪协会": "已检查近期推送",
+    "国科大体育部": "仅有此前提供的原文，今日目录未核实",
+    "国科大教务部": "仅有此前提供的原文，今日目录未核实",
+    "果壳帮果壳": "仅有此前提供的原文，今日目录未核实",
+    "国科大吃喝玩乐学": "仅有此前提供的原文，今日目录未核实",
+    "果壳er流浪计划": "已检查近期推送",
+    "果壳大联盟UCAS": "已检查近期推送",
+    "果壳户外": "已检查近期推送，2 篇待核对",
+    "果壳鹊桥": "仅有此前提供的原文，今日目录检查中断",
     "国科大科苑山缘科考协会ASEG": "仅有此前提供的原文，今日目录未核实",
-    "宇宙客厅": "已检查近期推送，1 篇待核对"
+    "宇宙客厅": "仅有此前提供的原文，今日目录未核实"
   },
   "events": [
     {
@@ -142,8 +142,8 @@
       "source": "果壳er流浪计划",
       "url": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg",
       "wechat": "https://mp.weixin.qq.com/s/w0nJwbmZ0bkNJ3xHwOWjKg",
-      "aliases": "乌兰布统元旦四天三晚跨年之旅",
-      "alsoUrls": "https://mp.weixin.qq.com/s?__biz=MzY5NTQ2Mjc2Ng==&mid=2247484166&idx=1&sn=12a9e1e890f6220bd6bb174d23220786&chksm=f52644d2dd0618b48a77fdd593cd8cfb744629f3d2743da7709706c58c6edf47e316186e554f"
+      "aliases": "乌兰布统元旦四天三晚跨年之旅\n乌兰布统跨年四日游",
+      "alsoUrls": "https://mp.weixin.qq.com/s?__biz=MzY5NTQ2Mjc2Ng==&mid=2247484166&idx=1&sn=12a9e1e890f6220bd6bb174d23220786&chksm=f52644d2dd0618b48a77fdd593cd8cfb744629f3d2743da7709706c58c6edf47e316186e554f\nhttps://mp.weixin.qq.com/s?__biz=MzY5NTQ2Mjc2Ng==&mid=2247484212&idx=1&sn=8397d29c9dd4bdbd91d8dfcbca0e9a09&chksm=f526ad339e889fa19632a164cc977fe36a9a23d58dc27292353f3728391b3b60bb1ff93d8d68"
     },
     {
       "audience": "仅面向国科大师生",
@@ -157,6 +157,32 @@
       "source": "国科大体育部",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489715&idx=1&sn=850bb15c11b7bbc6acd6725443636154&chksm=c045979e30f8f3cd82bbc581d50606a7d4d38c64626033de87e54d5c73cb555c631dc83a2388",
       "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxNDYyNzk4OQ==&mid=2247489715&idx=1&sn=850bb15c11b7bbc6acd6725443636154&chksm=c045979e30f8f3cd82bbc581d50606a7d4d38c64626033de87e54d5c73cb555c631dc83a2388"
+    },
+    {
+      "title": "元旦两日攀冰进阶课",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "timeNote": "这是任选两天的日期组合之一；两日课的逐日课表未注明，集合以通知为准。",
+      "place": "校外：虎峪景区门口集合",
+      "deadline": "未注明",
+      "booking": "添加活动客服微信报名，注明所选日期和两日课程。",
+      "audience": "面向希望掌握顶绳攀爬技能或计划长期攀冰的本硕博学生，零基础可参加；须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3"
+    },
+    {
+      "title": "元旦两日攀冰进阶课",
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "timeNote": "这是任选两天的日期组合之一，仅1月1日和3日参加，并非连续三天；两日课的逐日课表未注明，集合以通知为准。",
+      "place": "校外：虎峪景区门口集合",
+      "deadline": "未注明",
+      "booking": "添加活动客服微信报名，注明所选日期和两日课程。",
+      "audience": "面向希望掌握顶绳攀爬技能或计划长期攀冰的本硕博学生，零基础可参加；须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3"
     },
     {
       "audience": "国科大学生有报名优惠",
@@ -185,6 +211,84 @@
       "wechat": "https://mp.weixin.qq.com/s?__biz=Mzg2MTY1Mjc0NQ==&mid=2247634918&idx=2&sn=227da4bfc32f40830175c12e76250c84&chksm=cf1ee3a5bf4b113c813a69e99090e6649bb1030b9f0592acdd4f7615ddfc552c8e17f7934b3f",
       "aliases": "多伦湖冬捕与雪原越野三日游",
       "alsoUrls": "https://mp.weixin.qq.com/s/yQUVaufVVirtJxw8yBoRJQ"
+    },
+    {
+      "title": "元旦一日攀冰体验",
+      "start": "2027-01-01 09:30",
+      "end": "2027-01-01 16:00",
+      "timeNote": "1月1日至3日任选一天。09:30集合，16:00体验结束，具体以集合通知和领队安排为准。",
+      "place": "校外：虎峪景区门口集合",
+      "deadline": "未注明",
+      "booking": "添加活动客服微信报名，注明所选日期和一日体验；每期最多12人，先到先得。",
+      "audience": "本硕博学生，零基础可参加；须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3"
+    },
+    {
+      "title": "元旦两日攀冰进阶课",
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "timeNote": "这是任选两天的日期组合之一；两日课的逐日课表未注明，集合以通知为准。",
+      "place": "校外：虎峪景区门口集合",
+      "deadline": "未注明",
+      "booking": "添加活动客服微信报名，注明所选日期和两日课程。",
+      "audience": "面向希望掌握顶绳攀爬技能或计划长期攀冰的本硕博学生，零基础可参加；须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3"
+    },
+    {
+      "title": "桃源仙谷冰瀑徒步",
+      "start": "2027-01-02 09:00",
+      "end": "2027-01-02 18:00",
+      "timeNote": "09:00六道口出发，10:00雁栖湖校区出发；预计18:00返回出发地解散，行程时间以实际安排为准。",
+      "place": "国科大雁栖湖校区东区正门或六道口地铁站E口上车，前往桃源仙谷景区",
+      "deadline": "未注明",
+      "booking": "通过微信联系活动客服报名。活动已成行，费用118元/人，景区门票和餐饮自理。早鸟价时限不等于报名截止。",
+      "audience": "本硕博学生，须身体健康；未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=1&sn=9fc2975f91322888c799bdc5491f55a8&chksm=c0aacd60b54c68bb0f9c4f166a4e2afcbe8cd6357d322c1783bc5985de71389c6ba25592eda6",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=1&sn=9fc2975f91322888c799bdc5491f55a8&chksm=c0aacd60b54c68bb0f9c4f166a4e2afcbe8cd6357d322c1783bc5985de71389c6ba25592eda6"
+    },
+    {
+      "title": "元旦一日攀冰体验",
+      "start": "2027-01-02 09:30",
+      "end": "2027-01-02 16:00",
+      "timeNote": "1月1日至3日任选一天。09:30集合，16:00体验结束，具体以集合通知和领队安排为准。",
+      "place": "校外：虎峪景区门口集合",
+      "deadline": "未注明",
+      "booking": "添加活动客服微信报名，注明所选日期和一日体验；每期最多12人，先到先得。",
+      "audience": "本硕博学生，零基础可参加；须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3"
+    },
+    {
+      "title": "桃源仙谷冰瀑徒步",
+      "start": "2027-01-02 10:00",
+      "end": "2027-01-02 18:00",
+      "timeNote": "雁栖湖上车点10:00出发，六道口上车点09:00出发；预计18:00返回出发地解散，具体行程以集合通知和现场安排为准。",
+      "place": "国科大雁栖湖校区东区正门（另可在六道口地铁站E口上车）；目的地为密云桃源仙谷景区。",
+      "deadline": "未注明",
+      "booking": "通过微信联系客服报名，20人成行。常规价118元/人，周四24:00前早鸟价108元/人；景区门票自理。",
+      "audience": "面向本硕博学生；参加者须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546994&idx=1&sn=3966d02bc5a38b8d540e850e4d3da8e7&chksm=c095ed075b37f80394df0e6a5f81021174c30716cc270cab6c571bd40914313634005184d95b",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546994&idx=1&sn=3966d02bc5a38b8d540e850e4d3da8e7&chksm=c095ed075b37f80394df0e6a5f81021174c30716cc270cab6c571bd40914313634005184d95b"
+    },
+    {
+      "title": "元旦一日攀冰体验",
+      "start": "2027-01-03 09:30",
+      "end": "2027-01-03 16:00",
+      "timeNote": "1月1日至3日任选一天。09:30集合，16:00体验结束，具体以集合通知和领队安排为准。",
+      "place": "校外：虎峪景区门口集合",
+      "deadline": "未注明",
+      "booking": "添加活动客服微信报名，注明所选日期和一日体验；每期最多12人，先到先得。",
+      "audience": "本硕博学生，零基础可参加；须身体健康，未成年人须由法定监护人监护。",
+      "source": "果壳户外",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3",
+      "wechat": "https://mp.weixin.qq.com/s?__biz=MzkxOTc0MjkzMg==&mid=2247546998&idx=2&sn=0b0ad22b45d0ac3ec0f51c8cae987423&chksm=c00dfaa3cbdef4ab1146705fdf574574d011adf11acdbb0bb2bd34a8445b224cf2faac307df3"
     },
     {
       "title": "2027年国科大苏州校友会（筹）年会",
